@@ -126,7 +126,11 @@ class TNTIndexer
     {
         $this->dbh = $dbh;
         if ($this->dbh->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
-            $this->dbh->setAttribute(\Pdo\Mysql::ATTR_USE_BUFFERED_QUERY, false);
+            // Pdo\Mysql only exists as of PHP 8.4; the PDO constant is deprecated as of 8.5
+            $bufferedQuery = PHP_VERSION_ID >= 80400
+                ? \Pdo\Mysql::ATTR_USE_BUFFERED_QUERY
+                : PDO::MYSQL_ATTR_USE_BUFFERED_QUERY;
+            $this->dbh->setAttribute($bufferedQuery, false);
         }
     }
 
