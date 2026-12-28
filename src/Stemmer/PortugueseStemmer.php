@@ -211,6 +211,9 @@ class PortugueseStemmer implements StemmerInterface
     {
         $length = self::strlen($word);
 
+        // Default: RV is empty and starts at the end of the word
+        $rvIndex = $length;
+
         if ($length < 3) {
             return true;
         }
